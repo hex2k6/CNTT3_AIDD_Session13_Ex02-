@@ -1,0 +1,8 @@
+{"name":"Đặt lịch - sai dạng","body":"{bad","reply":"400 {\"error\":\"Dữ liệu không hợp lệ\"}","alive":true}
+{"name":"Đặt lịch - để trống","body":"","reply":"400 {\"error\":\"Dữ liệu không hợp lệ\"}","alive":true}
+{"name":"Đặt lịch - null","body":"null","reply":"400 {\"error\":\"Dữ liệu không hợp lệ\"}","alive":true}
+{"name":"Đặt lịch - thiếu trường","body":"{}","reply":"400 {\"error\":\"Thông tin chưa hợp lệ\"}","alive":true}
+{"name":"Hủy lịch - sai dạng","body":"{bad","reply":"400 {\"error\":\"Dữ liệu không hợp lệ\"}","alive":true}
+{"name":"Hủy lịch - để trống","body":"","reply":"200 {\"ok\":true,\"id\":1,\"status\":\"cancelled\",\"cancelledIds\":[1]}","alive":true}
+{"name":"Hủy lịch - null","body":"null","reply":"400 {\"error\":\"Dữ liệu không hợp lệ\"}","alive":true}
+{"name":"Hủy lịch - thiếu trường","body":"{}","reply":"200 {\"ok\":true,\"id\":1,\"status\":\"cancelled\",\"cancelledIds\":[]}","alive":true}

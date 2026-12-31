@@ -1,0 +1,39 @@
+# Tái hiện lỗi trước khi sửa (ex02/app)
+
+Chạy `node server/index.js` (bản gốc trước khi sửa) và gửi lần lượt 8 payload vào `POST /api/bookings` và `PATCH /api/bookings/1/cancel`, sau mỗi lần kiểm tra `GET /api/health`:
+
+1. Đặt lịch - sai dạng (`{bad`):
+   - Máy chủ trả: Không trả lời
+   - Còn chạy?: false
+   - Lỗi stderr: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+
+2. Đặt lịch - để trống (`""`):
+   - Máy chủ trả: Không trả lời
+   - Còn chạy?: false
+   - Lỗi stderr: SyntaxError: Unexpected end of JSON input
+
+3. Đặt lịch - null (`null`):
+   - Máy chủ trả: Không trả lời
+   - Còn chạy?: false
+   - Lỗi stderr: TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+
+4. Đặt lịch - thiếu trường (`{}`):
+   - Máy chủ trả: 400 {"error":"Thông tin chưa hợp lệ"}
+   - Còn chạy?: true
+
+5. Hủy lịch - sai dạng (`{bad`):
+   - Máy chủ trả: Không trả lời
+   - Còn chạy?: false
+   - Lỗi stderr: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+
+6. Hủy lịch - để trống (`""`):
+   - Máy chủ trả: 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+   - Còn chạy?: true
+
+7. Hủy lịch - null (`null`):
+   - Máy chủ trả: 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+   - Còn chạy?: true
+
+8. Hủy lịch - thiếu trường (`{}`):
+   - Máy chủ trả: 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+   - Còn chạy?: true
